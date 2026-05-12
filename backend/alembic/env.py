@@ -5,12 +5,13 @@ from alembic import context
 
 from app.db import Base
 from app import models  # noqa: F401 — register models
+from app.config import _normalize_db_url
 
 config = context.config
 if config.config_file_name:
     fileConfig(config.config_file_name)
 
-db_url = os.getenv("DATABASE_URL") or config.get_main_option("sqlalchemy.url")
+db_url = _normalize_db_url(os.getenv("DATABASE_URL") or config.get_main_option("sqlalchemy.url"))
 config.set_main_option("sqlalchemy.url", db_url)
 
 target_metadata = Base.metadata
