@@ -1,0 +1,16 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Railway provides $PORT; the Dockerfile honors it.
+# DATABASE_URL is auto-injected when you attach a Postgres plugin.
+# Set these manually:
+#   CORS_ORIGINS=https://your-app.vercel.app
+#   AUTO_SEED=true        (set to false after the first successful deploy)
+#   ENVIRONMENT=production
